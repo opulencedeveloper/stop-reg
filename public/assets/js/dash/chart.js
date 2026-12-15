@@ -189,6 +189,12 @@ document.addEventListener("DOMContentLoaded", async () => {
   // ------------------------------------------------------
   // 4. FETCH REQUESTS (Cards, Chart, Table)
   // ------------------------------------------------------
+  const DAYS_SHOWN = 60; // must match the default period in the backend's fetchUserRequests
+  let loadedRequests = null; // the last 60 days, once fetched
+  let selectedMonth = null; // month picked in the dropdown, null = all 60 days
+  const inSelectedMonth = (req) =>
+    !selectedMonth || (req.month === selectedMonth.month && req.year === selectedMonth.year);
+
   async function fetchRequests() {
     let requests = [];
     // Table Loading State
@@ -228,6 +234,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         return;
     }
     
+    loadedRequests = requests;
     processRequests(requests);
     renderTable(requests);
   }
@@ -367,7 +374,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 <div class="empty-state-container">
                   <img src="/assets/icons/empty.svg" alt="No Data" class="empty-state-svg" />
                   <h4 class="empty-state-title">No Requests Yet</h4>
-                  <p class="empty-state-desc">You haven't made any API requests. Once you do, they'll appear here instantly.</p>
+                  <p class="empty-state-desc">You haven't made any API requests in the last 60 days. Once you do, they'll appear here instantly.</p>
                 </div>
               </td>
             </tr>
@@ -552,13 +559,16 @@ document.addEventListener("DOMContentLoaded", async () => {
      const prevMonth = yesterdayDate.getMonth() + 1;
      const prevYear = yesterdayDate.getFullYear();
 
-     const daysInMonth = new Date(currentYear, currentMonth, 0).getDate();
-     const daysLabels = Array.from({length: daysInMonth}, (_, i) => i + 1);
-     
+     const today = new Date(currentYear, currentMonth - 1, currentDay);
+     const daysLabels = Array.from({length: DAYS_SHOWN}, (_, i) =>
+        new Date(currentYear, currentMonth - 1, currentDay - (DAYS_SHOWN - 1) + i)
+          .toLocaleDateString("en-GB", { day: "numeric", month: "short" })
+     );
+
      // Data Arrays for Chart (Allow/Warn/Block)
-     const dataAllow = Array(daysInMonth).fill(0);
-     const dataWarn = Array(daysInMonth).fill(0);
-     const dataBlock = Array(daysInMonth).fill(0);
+     const dataAllow = Array(DAYS_SHOWN).fill(0);
+     const dataWarn = Array(DAYS_SHOWN).fill(0);
+     const dataBlock = Array(DAYS_SHOWN).fill(0);
 
      // Trend Accumulators
      const stats = {
@@ -600,18 +610,16 @@ document.addEventListener("DOMContentLoaded", async () => {
             stats.yesterday.total += tVal;
          }
 
-         // Chart Data (Current Month) - based on policy action status
-         if (req.month === currentMonth && req.year === currentYear) {
-             const dayIdx = req.day - 1;
-             if (dayIdx >= 0 && dayIdx < daysInMonth) {
-                 if (status === "allow") {
-                     dataAllow[dayIdx] += count;
-                 } else if (status === "warn") {
-                     dataWarn[dayIdx] += count;
-                 } else if (status === "blocked") {
-                     dataBlock[dayIdx] += count;
-                 }
-             }
+         // Chart Data (last 60 days) - based on policy action status
+         const daysAgo = Math.round((today - new Date(req.year, req.month - 1, req.day)) / 86400000);
+         // Server and visitor dates can differ by a day, so keep edge records on the chart
+         const dayIdx = Math.min(Math.max(DAYS_SHOWN - 1 - daysAgo, 0), DAYS_SHOWN - 1);
+         if (status === "allow") {
+             dataAllow[dayIdx] += count;
+         } else if (status === "warn") {
+             dataWarn[dayIdx] += count;
+         } else if (status === "blocked") {
+             dataBlock[dayIdx] += count;
          }
      });
      
@@ -673,7 +681,7 @@ document.addEventListener("DOMContentLoaded", async () => {
      renderChart(daysLabels, dataAllow, dataWarn, dataBlock);
      
      // Update Donut Chart
-     updateMonitoringCard(requests);
+     updateMonitoringCard(requests.filter(inSelectedMonth));
   }
 
   function updateMonitoringCard(requests) {
@@ -929,8 +937,6 @@ document.addEventListener("DOMContentLoaded", async () => {
                 if (tooltip.body) {
                     const dataPoints = tooltip.dataPoints || [];
                     const title = tooltip.title || [];
-                    const currentDate = new Date();
-                    const monthName = currentDate.toLocaleString('default', { month: 'long' });
                     
                     // Instead of just total, we want to show category values
                     // Let's create a small list or stack of values
@@ -943,7 +949,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                     // Since it's a line chart with 'index' interaction, we have values for all 4 categories for that day.
                     // We should list them.
                     
-                    let contentHtml = `<div style="text-align: left; margin-bottom: 4px; font-size: 14px;"><strong>${title[0]} ${monthName}</strong></div>`;
+                    let contentHtml = `<div style="text-align: left; margin-bottom: 4px; font-size: 14px;"><strong>${title[0]}</strong></div>`;
                     
                     dataPoints.forEach(point => {
                            // Remove filtered check to show 0 values if hovered directly, matching 'nearest' behavior
@@ -998,7 +1004,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           scales: {
             x: {
               grid: { color: "#eee", drawTicks: false },
-              ticks: { color: "#000", padding: 10 },
+              ticks: { color: "#000", padding: 10, maxTicksLimit: 12, maxRotation: 0 },
               border: { display: true, color: "#ccc" },
               title: {
                  display: true,
@@ -1068,34 +1074,46 @@ document.addEventListener("DOMContentLoaded", async () => {
           "July", "August", "September", "October", "November", "December"
       ];
   
-      const currentMonthIndex = new Date().getMonth(); // 0-11
-      
+      // "Last 60 days" first, then each month within them (newest first)
+      const now = new Date();
+      const firstDay = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (DAYS_SHOWN - 1));
+      const options = [{ label: `Last ${DAYS_SHOWN} days`, value: null }];
+      for (
+          let d = new Date(now.getFullYear(), now.getMonth(), 1);
+          d >= new Date(firstDay.getFullYear(), firstDay.getMonth(), 1);
+          d.setMonth(d.getMonth() - 1)
+      ) {
+          options.push({
+              label: `${months[d.getMonth()]} ${d.getFullYear()}`,
+              value: { month: d.getMonth() + 1, year: d.getFullYear() }
+          });
+      }
+
       // Set Default Text
-      valueSpan.textContent = months[currentMonthIndex];
-  
+      valueSpan.textContent = options[0].label;
+
       // Populate Menu
       menu.innerHTML = '';
-      months.forEach((m, i) => {
+      options.forEach((option, i) => {
           const item = document.createElement('div');
           item.className = 'dropdown-item';
-          // API expects 1-based index (e.g., ?month=1 for Jan)
-          item.dataset.value = i + 1; 
-          item.textContent = m;
-          
-          if (i === currentMonthIndex) {
+          item.textContent = option.label;
+
+          if (i === 0) {
               item.classList.add('selected');
           }
           
           item.addEventListener('click', (e) => {
               e.stopPropagation();
               // Update UI
-              valueSpan.textContent = m;
+              valueSpan.textContent = option.label;
               dropdown.querySelectorAll('.dropdown-item').forEach(el => el.classList.remove('selected'));
               item.classList.add('selected');
               dropdown.classList.remove('active');
               
-              // Fetch Data
-              fetchMonthData(i + 1);
+              // The 60 days are already loaded, so just filter them
+              selectedMonth = option.value;
+              if (loadedRequests) updateMonitoringCard(loadedRequests.filter(inSelectedMonth));
           });
           
           menu.appendChild(item);
@@ -1149,46 +1167,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
   }
   
-  async function fetchMonthData(monthIndex) {
-      const token = localStorage.getItem("authToken");
-      if (!token) return;
-
-      // Show loading state
-      const donutContainer = document.querySelector(".chart-donut-container");
-      if (donutContainer) {
-         donutContainer.innerHTML = `
-          <div class="chart-loading-state">
-              <div class="chart-spinner"></div>
-              <span class="chart-loading-text">Loading
-                data...</span>
-          </div>`;
-      }
-
-      try {
-          const url = `https://api.stopreg.com/api/v1/user/info/requests?month=${monthIndex}&requestType=single`;
-          const response = await fetch(url, {
-               method: "GET",
-               headers: {
-                   "Content-Type": "application/json",
-                   "Authorization": `Bearer ${token}`
-               }
-          });
-
-          if (response.ok) {
-              const result = await response.json();
-              // Correctly access nested data structure: result.data.request
-              const requests = result?.data?.docs || [];
-              updateMonitoringCard(requests);
-          } else {
-               console.error("Failed to fetch month data");
-               renderErrorState(donutContainer, () => fetchMonthData(monthIndex));
-          }
-      } catch (err) {
-          console.error("Network error, fetching month data", err);
-          renderErrorState(donutContainer, () => fetchMonthData(monthIndex));
-      }
-  }
-
     // ------------------------------------------------------
     // 3.1 FETCH API TOKEN (Default)
     // ------------------------------------------------------
