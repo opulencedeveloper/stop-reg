@@ -21,8 +21,6 @@
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
   <link rel="preconnect" href="https://challenges.cloudflare.com" crossorigin />
   <link rel="dns-prefetch" href="https://challenges.cloudflare.com" />
-  <link rel="preconnect" href="https://salesiq.zohopublic.com" />
-  <link rel="dns-prefetch" href="https://salesiq.zohopublic.com" />
   <link rel="canonical" href="https://stopreg.com/" />
 
   <!-- Open Graph / Facebook -->
@@ -227,6 +225,9 @@
 
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/izitoast/dist/js/iziToast.min.js" defer></script>
+  <!-- Cookie consent: loads Google Analytics and Zoho chat only after the visitor accepts -->
+  <link rel="stylesheet" href="/assets/css/cookie-consent.css" />
+  <script src="/assets/js/cookie-consent.js" defer></script>
 </head>
 
 <body>
@@ -1051,11 +1052,6 @@
   <script src="/assets/js/auth/login.js" defer></script>
   <script src="/assets/js/subscription-plan.js" defer></script>
   <script src="/assets/js/auth/otp.js" defer></script>
-  <!-- Zoho SalesIQ Live Chat Widget -->
-  <script>window.$zoho = window.$zoho || {}; $zoho.salesiq = $zoho.salesiq || { ready: function () { } }</script>
-  <script id="zsiqscript"
-    src="https://salesiq.zohopublic.com/widget?wc=siqb661b287ac7cb906ea5ab7727e759477068b9f96d2ed573eb669fee432ac11a1"
-    defer></script>
   <script src="/assets/js/verify-email-domain.js" defer></script>
   <!-- Code injected by live-server -->
   <script>

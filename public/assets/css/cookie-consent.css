@@ -1,0 +1,177 @@
+/* Cookie consent: slim bar on desktop (keeps the hero buttons clear), card on small screens.
+   Uses the tokens in variables.css and fonts in fonts.css */
+.cookie-consent {
+  position: fixed;
+  left: 24px;
+  right: 24px;
+  bottom: 24px;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  box-sizing: border-box;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 20px 24px;
+  background-color: var(--color-six);
+  border: 1px solid var(--color-twenty);
+  border-radius: 12px;
+  box-shadow: 0px 12px 40px 0px var(--color-twenty-six);
+  text-align: left;
+  outline: none;
+  animation: cookie-consent-in 0.4s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.cookie-consent .cookie-consent-title {
+  margin: 0 0 4px;
+  font-family: "Inter_28pt-SemiBold";
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--primary-color);
+}
+
+.cookie-consent .cookie-consent-text {
+  margin: 0;
+  font-family: "Inter_28pt-Regular";
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-twelve);
+}
+
+.cookie-consent .cookie-consent-link {
+  color: var(--secondary-color);
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.cookie-consent .cookie-consent-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 12px;
+  width: 280px;
+}
+
+/* Both choices get the same size and weight, so rejecting is as easy as accepting */
+.cookie-consent .cookie-consent-btn {
+  flex: 1;
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--secondary-color);
+  border-radius: 8px;
+  font-family: "Inter_28pt-SemiBold";
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.cookie-consent .cookie-consent-accept {
+  background-color: var(--secondary-color);
+  color: var(--color-one);
+}
+
+.cookie-consent .cookie-consent-reject {
+  background-color: var(--color-six);
+  color: var(--secondary-color);
+}
+
+.cookie-consent .cookie-consent-btn:hover {
+  transform: scale(1.02);
+}
+
+.cookie-consent:focus-visible,
+.cookie-consent .cookie-consent-btn:focus-visible,
+.cookie-consent .cookie-consent-link:focus-visible {
+  outline: 2px solid var(--secondary-color);
+  outline-offset: 2px;
+}
+
+/* Chat button: same size and position as Zoho's own button, which replaces it once loaded.
+   --cookie-consent-offset is set by cookie-consent.js while the banner is open */
+.chat-launcher {
+  position: fixed;
+  right: 10px;
+  bottom: calc(10px + var(--cookie-consent-offset, 0px));
+  z-index: 99998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 55px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--secondary-color);
+  color: var(--color-six);
+  box-shadow: 0px 4px 16px 0px var(--color-twenty-six);
+  cursor: pointer;
+}
+
+.chat-launcher:focus-visible {
+  outline: 2px solid var(--secondary-color);
+  outline-offset: 3px;
+}
+
+.chat-launcher.is-loading {
+  cursor: progress;
+}
+
+.chat-launcher.is-loading svg {
+  display: none;
+}
+
+.chat-launcher.is-loading::after {
+  content: "";
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-six);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: chat-launcher-spin 0.8s linear infinite;
+}
+
+/* Zoho's own button also moves above the banner */
+#zsiq_float,
+#zs-fl-tip {
+  translate: 0 calc(-1 * var(--cookie-consent-offset, 0px));
+}
+
+@keyframes chat-launcher-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cookie-consent-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  .cookie-consent {
+    left: var(--mobile-padding);
+    right: var(--mobile-padding);
+    bottom: var(--mobile-padding);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .cookie-consent .cookie-consent-actions {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cookie-consent {
+    animation: none;
+  }
+}

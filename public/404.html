@@ -5,8 +5,6 @@
   <meta charset="utf-8" />
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
   <!-- Favicon -->
-  <link rel="preconnect" href="https://salesiq.zohopublic.com" />
-  <link rel="dns-prefetch" href="https://salesiq.zohopublic.com" />
   <link rel="icon" type="image/x-icon" href="/assets/icons/favicon.ico" />
   <title>Page Not Found | StopReg</title>
   <meta name="robots" content="noindex, follow" />
@@ -25,6 +23,9 @@
   <link href="/assets/css/landing/header.css" rel="stylesheet" />
   <link href="/assets/css/landing/index.css" rel="stylesheet" />
   <link href="/assets/css/entrance-overlay.css" rel="stylesheet" />
+  <!-- Cookie consent: loads Google Analytics and Zoho chat only after the visitor accepts -->
+  <link rel="stylesheet" href="/assets/css/cookie-consent.css" />
+  <script src="/assets/js/cookie-consent.js" defer></script>
 </head>
 
 <body>
@@ -175,11 +176,6 @@
   <script src="/assets/js/landing/index.js"></script>
   <script src="/assets/js/landing/header.js"></script>
   <script src="/assets//js/auth/otp.js"></script>
-  <!-- Zoho SalesIQ Live Chat Widget -->
-  <script>window.$zoho = window.$zoho || {}; $zoho.salesiq = $zoho.salesiq || { ready: function () { } }</script>
-  <script id="zsiqscript"
-    src="https://salesiq.zohopublic.com/widget?wc=siqb661b287ac7cb906ea5ab7727e759477068b9f96d2ed573eb669fee432ac11a1"
-    defer></script>
 </body>
 
 </html>

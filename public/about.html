@@ -13,8 +13,6 @@
   <meta name="robots" content="index, follow" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
-  <link rel="preconnect" href="https://salesiq.zohopublic.com" />
-  <link rel="dns-prefetch" href="https://salesiq.zohopublic.com" />
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
   <link rel="dns-prefetch" href="https://unpkg.com" />
   <link rel="canonical" href="https://stopreg.com#" />
@@ -118,6 +116,9 @@
     </script>
 
   <script src="https://cdn.jsdelivr.net/npm/izitoast/dist/js/iziToast.min.js" defer></script>
+  <!-- Cookie consent: loads Google Analytics and Zoho chat only after the visitor accepts -->
+  <link rel="stylesheet" href="/assets/css/cookie-consent.css" />
+  <script src="/assets/js/cookie-consent.js" defer></script>
 </head>
 
 <body>
@@ -509,14 +510,6 @@
   <script src="/assets/js/auth/login.js" defer></script>
   <script src="/assets/js/auth/otp.js" defer></script>
 
-  <!-- Zoho SalesIQ Live Chat Widget -->
-  <script>
-    window.$zoho = window.$zoho || {};
-    $zoho.salesiq = $zoho.salesiq || { ready: function () { } };
-  </script>
-  <script id="zsiqscript"
-    src="https://salesiq.zohopublic.com/widget?wc=siqb661b287ac7cb906ea5ab7727e759477068b9f96d2ed573eb669fee432ac11a1"
-    defer></script>
   <!-- Code injected by live-server -->
   <script>
     // <![CDATA[  <-- For SVG support

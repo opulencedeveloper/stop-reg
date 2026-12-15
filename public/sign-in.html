@@ -9,8 +9,6 @@
     <meta name="robots" content="index, follow" />
       <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
-  <link rel="preconnect" href="https://salesiq.zohopublic.com" />
-  <link rel="dns-prefetch" href="https://salesiq.zohopublic.com" />
   <link rel="canonical" href="https://stopreg.com/sign-in.html" />
 
     <!-- Open Graph -->
@@ -39,6 +37,9 @@
     <link href="/assets/css/styles.css" rel="stylesheet" />
     <link href="/assets/css/landing/index.css" rel="stylesheet" />
     <link href="/assets/css/entrance-overlay.css" rel="stylesheet" />
+  <!-- Cookie consent: loads Google Analytics and Zoho chat only after the visitor accepts -->
+  <link rel="stylesheet" href="/assets/css/cookie-consent.css" />
+  <script src="/assets/js/cookie-consent.js" defer></script>
 </head>
 
 <body>
@@ -160,6 +161,7 @@
 
                             <button id="submit-otp-btn" class="otp-submit-btn">Verify OTP</button>
 
+                            <p class="otp-spam-hint">Can't find the email? Check your spam or junk folder.</p>
                             <p class="otp-resend cr-auth-tle">
                                 Didn't receive the code? <span id="resend-otp-btn">Resend</span>
                             </p>
@@ -235,11 +237,6 @@
     <script src="/assets/js/landing/index.js" defer></script>
     <script src="/assets/js/auth/otp.js" defer></script>
     <script src="/assets/js/auth/login.js" defer></script>
-    <!-- Zoho SalesIQ Live Chat Widget -->
-    <script>window.$zoho = window.$zoho || {}; $zoho.salesiq = $zoho.salesiq || { ready: function () { } }</script>
-    <script id="zsiqscript"
-        src="https://salesiq.zohopublic.com/widget?wc=siqb661b287ac7cb906ea5ab7727e759477068b9f96d2ed573eb669fee432ac11a1"
-        defer></script>
 </body>
 
 </html>

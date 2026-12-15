@@ -13,8 +13,6 @@
   <meta name="robots" content="index, follow" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
-  <link rel="preconnect" href="https://salesiq.zohopublic.com" />
-  <link rel="dns-prefetch" href="https://salesiq.zohopublic.com" />
   <link rel="canonical" href="https://stopreg.com/privacy-policy.html" />
 
   <!-- Open Graph -->
@@ -87,7 +85,7 @@
           "url": "https://stopreg.com"
         },
         "datePublished": "2025-11-04",
-        "dateModified": "2025-11-04",
+        "dateModified": "2026-12-15",
         "about": {
           "@type": "Thing",
           "name": "Privacy Policy",
@@ -113,6 +111,9 @@
     </script>
 
   <script src="https://cdn.jsdelivr.net/npm/izitoast/dist/js/iziToast.min.js" defer></script>
+  <!-- Cookie consent: loads Google Analytics and Zoho chat only after the visitor accepts -->
+  <link rel="stylesheet" href="/assets/css/cookie-consent.css" />
+  <script src="/assets/js/cookie-consent.js" defer></script>
 </head>
 
 <body>
@@ -193,7 +194,7 @@
     <main>
       <section class="privacy-hero animation3">
         <h1>Privacy Policy</h1>
-        <p>Last Updated: September 29, 2026</p>
+        <p>Last Updated: December 15, 2026</p>
         <p>The Privacy Statement that follows describes the collection, use and disclosure of information practices
           pertaining to StopReg.com (the "Site"), which is owned and operated by NETBOOSTERS LAB (collectively
           "StopReg", "we", "us" or "our"). By accessing, using or registering on the Site, you accept and agree to this
@@ -409,8 +410,22 @@
         <div class="privacy-section">
           <h1>11. Cookies and Tracking</h1>
           <div class="contents">
-            <p>StopReg uses limited cookies and similar technologies necessary for website functionality,
-              authentication, security, and analytics.</p>
+            <p>StopReg uses cookies and similar technologies, such as browser storage, in the following ways:</p>
+            <ul>
+              <li>Essential: required for website functionality, authentication, and security, and to remember your
+                cookie choice. These are always active.</li>
+              <li>Analytics: we use Google Analytics, loaded through Google Tag Manager, to understand how visitors use
+                our public website. It loads only if you select Accept in our cookie banner.</li>
+              <li>Live chat: we use Zoho SalesIQ to provide customer support. On our public website, it loads only if
+                you select Accept or click the chat button. If you click the chat button, the chat stays available as
+                you browse until you close the browser tab. In the customer dashboard, it loads automatically so that signed-in customers can
+                reach support.</li>
+            </ul>
+            <p>Google and Zoho may receive information such as your IP address, browser and device details, and the
+              pages you visit. Zoho also receives any information you share in a chat.</p>
+            <p>You can change your choice at any time by selecting Cookie Settings in the website footer. We ask for
+              your choice again after approximately six months. You can also block or delete cookies in your browser
+              settings, although some parts of the website may not work without essential cookies.</p>
             <p>Cookies are not used to sell personal information or to track personal data for third-party marketing
               purposes.</p>
           </div>
@@ -535,11 +550,6 @@
   <script src="/assets/js/landing/header.js" defer></script>
   <script src="/assets/js/subscription-plan.js" defer></script>
   <script src="/assets/js/auth/otp.js" defer></script>
-  <!-- Zoho SalesIQ Live Chat Widget -->
-  <script>window.$zoho = window.$zoho || {}; $zoho.salesiq = $zoho.salesiq || { ready: function () { } }</script>
-  <script id="zsiqscript"
-    src="https://salesiq.zohopublic.com/widget?wc=siqb661b287ac7cb906ea5ab7727e759477068b9f96d2ed573eb669fee432ac11a1"
-    defer></script>
 </body>
 
 </html>
