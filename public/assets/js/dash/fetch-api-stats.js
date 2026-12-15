@@ -178,7 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const token = localStorage.getItem('authToken');
         try {
-            let url = `https://api.stopreg.com/api/v1/user/info/requests?page=${page}&limit=${limit}&last30Days=true&requestType=single`;
+            let url = `https://api.stopreg.com/api/v1/user/info/requests?page=${page}&limit=${limit}&requestType=single`;
             // Send both classification and domain searches together
             if (currentSearchFilter) {
                 url += `&search=${encodeURIComponent(currentSearchFilter)}`;

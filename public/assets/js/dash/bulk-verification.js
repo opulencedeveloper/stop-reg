@@ -351,7 +351,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     try {
         const response = await fetch(
-            `https://api.stopreg.com/api/v1/user/info/requests?last30Days=true&page=${page}&limit=${rowsPerPage}&requestType=bulk`,
+            `https://api.stopreg.com/api/v1/user/info/requests?page=${page}&limit=${rowsPerPage}&requestType=bulk`,
             { headers: { 'Authorization': `Bearer ${token}` } }
         );
         const result = await response.json();
