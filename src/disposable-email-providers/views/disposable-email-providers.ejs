@@ -518,15 +518,16 @@
     "is_free_subdomain": <%= (typeof classification !== 'undefined' && classification && classification.is_free_subdomain === true) ? 'true' : 'false' %>
   },
   "list_match": {
-    "blocklisted": "Login to configure the blocklist",
-    "block_source": null,
-    "allowlisted": "Login to configure the allowlist"
+    "blocklisted": "Sign in to configure",
+    "block_source": "Sign in to configure",
+    "allowlisted": "Sign in to configure"
   },
   "policy": {
     "action": "block",
     "reason_code": "DISPOSABLE_DOMAIN",
     "reason": "Domain is used for temporary email addresses",
-    "risk": "high"
+    "risk": "high",
+    "notice": "Sign in to create and manage your own custom allow, warn, and block policies."
   }
 }</code></pre>
             </div>
