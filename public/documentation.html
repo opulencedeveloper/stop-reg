@@ -357,9 +357,6 @@
                   growing domain database
                 </li>
                 <li>
-                  <strong>Privacy-Focused:</strong> We don't store full email addresses - only check the domain part
-                </li>
-                <li>
                   <strong>Easy Integration:</strong> Simple REST API that works with any programming language
                 </li>
                 <li>
@@ -911,11 +908,6 @@
                 </table>
               </div>
 
-              <p style="margin-top: 16px; font-style: italic; color: #666;">
-                <strong>Note:</strong> The <code>policy</code> object is only fully populated for authenticated requests
-                (with a valid <code>x-api-token</code> header). Anonymous requests receive a simplified response with a
-                default message.
-              </p>
 
               <h3>Error Responses</h3>
               <p>
@@ -1374,42 +1366,44 @@ $url = "https://api.stopreg.com/api/v1/verify/email/" . urlencode($email);
               </ul>
 
               <h3>Notify Mode vs. Block Mode</h3>
-              <table class="docs-table">
-                <thead>
-                  <tr>
-                    <th>Feature</th>
-                    <th>Notify Mode</th>
-                    <th>Block Mode</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Action</strong></td>
-                    <td>Sends an email alert</td>
-                    <td>Automatically blocks the domain</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Email Alert</strong></td>
-                    <td>You receive a notification</td>
-                    <td>No notification will be sent</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Registration</strong></td>
-                    <td>Domain remains allowed</td>
-                    <td>Further registrations from the domain are rejected</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Use Case</strong></td>
-                    <td>Review suspicious domains before taking action</td>
-                    <td>Automatically block repeated registrations</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Flexibility</strong></td>
-                    <td>You can review and adjust your settings before blocking</td>
-                    <td>You can manually unblock the domain if needed</td>
-                  </tr>
-                </tbody>
-              </table>
+              <div class="docs-table-wrapper">
+                <table class="docs-table">
+                  <thead>
+                    <tr>
+                      <th>Feature</th>
+                      <th>Notify Mode</th>
+                      <th>Block Mode</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Action</strong></td>
+                      <td>Sends an email alert</td>
+                      <td>Automatically blocks the domain</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Email Alert</strong></td>
+                      <td>You receive a notification</td>
+                      <td>No notification will be sent</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Registration</strong></td>
+                      <td>Domain remains allowed</td>
+                      <td>Further registrations from the domain are rejected</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Use Case</strong></td>
+                      <td>Review suspicious domains before taking action</td>
+                      <td>Automatically block repeated registrations</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Flexibility</strong></td>
+                      <td>You can review and adjust your settings before blocking</td>
+                      <td>You can manually unblock the domain if needed</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
 
               <h3>Manual Allowlist Protection</h3>
               <p>
